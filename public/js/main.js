@@ -243,3 +243,20 @@
   // Animated scenes rest while off screen
   $$('.backlog, .termway, .relay, .demo-shapes').forEach(scene => new IntersectionObserver(([e]) => scene.classList.toggle('paused', !e.isIntersecting)).observe(scene));
 })();
+
+// Phones: dots under the card rows that scroll sideways (see mobile.css).
+document.querySelectorAll('.relay, ul.trust, .lumen-road').forEach(row => {
+  const cards = [...row.children].filter(card => !card.matches('.wide')); // the wide card stays put
+  const dots = document.createElement('div');
+  dots.className = 'swipe-dots';
+  dots.setAttribute('aria-hidden', 'true');
+  cards.forEach(() => dots.appendChild(document.createElement('i')));
+  row.after(dots);
+  const mark = () => {
+    const max = row.scrollWidth - row.clientWidth;
+    const at = max > 0 ? Math.round(row.scrollLeft / max * (cards.length - 1)) : 0;
+    [...dots.children].forEach((dot, i) => dot.classList.toggle('on', i === at));
+  };
+  row.addEventListener('scroll', mark, { passive: true });
+  mark();
+});

@@ -45,7 +45,6 @@ The demo form has no backend. It opens the visitor's email app with the request 
 
 - **Licenses:** `public/js/cubes.js` and `public/js/usecube.js` adapt Originkit components. Confirm the license.
 - **Legal pages:** `/privacy` and `/terms` are placeholders. Soothsayer Analytics supplies the text.
-- **Footer:** the Soothsayer Analytics logo and the LinkedIn URL are still needed.
 - **Emails:** the blueprint asks for two emails per request (visitor confirmation and internal). That needs a server or a form service.
 - **Analytics:** events collect in `window.dataLayer` (`public/js/track.js`); nothing reads them yet.
 - **Screenshots and demo video:** product screenshots replace the mockups when available. "Watch the demo" stays off until the new video exists.

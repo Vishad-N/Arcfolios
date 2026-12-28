@@ -55,8 +55,9 @@
     const DRAW = 700, MORPH = 2100;
     const begun = performance.now();
     const tick = now => {
-      const box = foot.getBoundingClientRect(), m = mark.getScreenCTM();
-      const sx = box.width / 1280, sy = box.height / 720;
+      // on phones the waves are a band at the top, so measure them rather than the whole footer
+      const box = foot.getBoundingClientRect(), art = waves.getBoundingClientRect(), m = mark.getScreenCTM();
+      const sx = art.width / 1280, sy = art.height / 720, ox = art.left - box.left, oy = art.top - box.top;
       let done = 0;
       strands.forEach(s => {
         const t = now - begun - s.delay;
@@ -67,7 +68,8 @@
         for (let i = 0; i < count; i++) {
           const a = s.source[i], p = s.points[i];
           const bx = m.a * p.x + m.c * p.y + m.e - box.left, by = m.b * p.x + m.d * p.y + m.f - box.top;
-          const x = a.x * sx + (bx - a.x * sx) * k, y = a.y * sy + (by - a.y * sy) * k - Math.sin(k * Math.PI) * 40;
+          const ax = a.x * sx + ox, ay = a.y * sy + oy;
+          const x = ax + (bx - ax) * k, y = ay + (by - ay) * k - Math.sin(k * Math.PI) * 40;
           d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
         }
         s.el.setAttribute('d', t <= 0 ? '' : d);

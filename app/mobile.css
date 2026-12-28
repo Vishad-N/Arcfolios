@@ -67,12 +67,70 @@
   .board tbody td:nth-of-type(4) { grid-area: 2 / 2 / span 2; justify-self: end; align-self: end; }
   .board tbody td:nth-of-type(-n + 2) { font-size: .8rem; color: var(--char-75); }
 
-  /* ---------- workflow diagram: two boxes a row instead of one ---------- */
-  .flow.sketched .track:not(.t1) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
-  .flow.sketched .track:not(.t1) .node:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .flow.sketched .node { padding: 10px; }
-  .flow.sketched .node b { font-size: .86rem; }
-  .flow.sketched .node span { font-size: .74rem; line-height: 1.4; }
+  /* ---------- workflow diagram: one card per role, its steps on a single line ---------- */
+  /* the sketched ink and drawing tools are built for a wide board; phones get a quiet list */
+  .flow.sketched { background: var(--paper); border: 0; box-shadow: none; padding: 8px; border-radius: 28px; }
+  .flow.sketched :is(.flow-ink, .flow-notes, .flow-bar) { display: none; }
+
+  .flow.sketched .lane { display: block; margin: 0; padding: 16px 12px 8px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-1); }
+  .flow.sketched .lane-name { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; margin: 0 0 8px; font-size: 1.05rem; color: var(--char); }
+  .flow.sketched .lane-name small { font-size: .8rem; }
+  .flow.sketched .lane-ico { display: block; box-sizing: content-box; width: 18px; height: 18px; padding: 7px; border-radius: 10px; background: var(--accent); fill: none; stroke: var(--white); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .flow.sketched .track { display: block; }
+  .flow.sketched .node { min-height: 0; padding: 8px 8px 8px 40px; border: 0; border-radius: 12px; background: transparent; gap: 2px; }
+  .flow.sketched .node > * { opacity: 1; translate: none; transition: none; }
+  .flow.sketched .node b { font-size: .94rem; }
+  .flow.sketched .node span { font-size: .84rem; line-height: 1.45; }
+
+  /* the line and its stops */
+  .flow.sketched .node::before { content: ""; display: block; box-sizing: border-box; position: absolute; z-index: 1; left: 11px; top: 13px; width: 10px; height: 10px; margin: 0; border: 2px solid var(--char); border-radius: 50%; background: var(--white); }
+  .flow.sketched .node:not(:last-child)::after { content: ""; position: absolute; left: 15.25px; top: 26px; bottom: -10px; border-left: 1.5px solid var(--line-strong); }
+  .flow.sketched .node.key { background: var(--accent-soft); margin-block: 2px; }
+  .flow.sketched .node.key::before { border-color: var(--accent); background: var(--accent); }
+  .flow.sketched .node.road::before { border: 1.5px dashed var(--char-75); background: var(--white); }
+  .flow.sketched .node.road::after { border-left-style: dashed; }
+  .flow.sketched .node.many::before { box-shadow: 3px 3px 0 -1px var(--white), 3px 3px 0 0 var(--char); }
+
+  /* hand-off between two roles: a short line, the label, a short line */
+  .flow.sketched .link-label { display: block; position: relative; width: fit-content; margin: 16px auto !important; padding: 4px 14px; opacity: 1; }
+  .flow.sketched .link-label::before, .flow.sketched .link-label::after { content: ""; position: absolute; left: 50%; height: 16px; border-left: 1.5px solid var(--char-75); }
+  .flow.sketched .link-label::before { bottom: calc(100% + 1px); }
+  .flow.sketched .link-label::after { top: calc(100% + 1px); }
+  .flow.sketched .link-label.road::before, .flow.sketched .link-label.road::after { border-left-style: dashed; }
+  .flow.sketched .link-aside { margin-block: -6px 10px; text-align: center; }
+
+  /* the key under the board, in the same shapes as the stops */
+  .flow ~ .legend { justify-content: center; gap: 8px 20px; }
+  .flow ~ .legend i { box-sizing: border-box; width: 10px; height: 10px; border: 2px solid var(--char); border-radius: 50%; }
+  .flow ~ .legend i.key { border: 2px solid var(--accent); background: var(--accent); }
+  .flow ~ .legend i.road { border: 1.5px dashed var(--char-75); }
+
+  /* ---------- tall card stacks become one row to swipe, with the next card peeking in ---------- */
+  .wrap .relay, .wrap ul.trust, .wrap .lumen-road { max-width: none; margin-inline: -20px; padding: 10px 20px 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .wrap .relay::-webkit-scrollbar, .wrap ul.trust::-webkit-scrollbar, .wrap .lumen-road::-webkit-scrollbar { display: none; }
+  .wrap .relay, .wrap .lumen-road { display: flex; gap: 16px; }
+  .wrap .relay > *, .wrap .lumen-road > * { flex: 0 0 82%; scroll-snap-align: start; }
+  /* the hand-off line runs sideways again, across the gap */
+  .wrap .relay .rc:not(:last-child)::after { left: calc(100% + 1px); top: 108px; width: 16px; height: 2px; }
+
+  /* evidence: the large interactive card stays in place, the smaller ones swipe beneath it */
+  .wrap ul.trust { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 12px; }
+  .wrap ul.trust > li:not(.wide) { grid-row: 2; grid-column: auto; scroll-snap-align: start; }
+  .wrap ul.trust > li.wide { grid-row: 1; grid-column: 1 / span 3; position: sticky; left: 0; width: calc(100vw - 40px); }
+  .wrap ul.trust:has(> li:nth-child(5)) > li.wide { grid-column-end: span 4; }
+
+  .swipe-dots { display: flex; justify-content: center; gap: 6px; margin-top: 4px; }
+  .swipe-dots i { width: 6px; height: 6px; border-radius: 99px; background: currentColor; opacity: .25; transition: width .2s var(--ease), opacity .2s; }
+  .swipe-dots i.on { width: 18px; background: var(--accent); opacity: 1; }
+
+  /* ---------- step cards: tighter text, and the dossier card without its file list ---------- */
+  #goal .panels article > div:first-child { padding: 20px; }
+  #goal .panels h3 { gap: 12px; margin-bottom: 10px; font-size: 1.35rem; }
+  #goal .panels h3::before { width: 40px; height: 40px; }
+  #goal .step-next { margin-top: 16px; }
+  /* the paragraph already says Word, PowerPoint and Portfolio View */
+  #goal .panels #p5 .demo { display: none; }
 
   /* ---------- pain and gain board: a bigger drawing with readable labels ---------- */
   .pg-stage { padding-inline: 4px; }
@@ -96,4 +154,12 @@
   .lumen-setup .beam { height: 80px; }
   .lumen-setup b { font-size: .92rem; }
   .lumen-setup .lum > span { font-size: .8rem; line-height: 1.45; }
+}
+
+/* Footer art on phones. Stretched over a tall footer the waves cross every link, so they keep their
+   own proportions as a band behind the logo; the blueprint lines and dots are too fine to read. */
+@media (max-width: 640px) {
+  .foot-waves { bottom: auto; height: auto; aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  .foot-waves .fw-plan, .foot-waves .fw-dots { display: none; }
 }

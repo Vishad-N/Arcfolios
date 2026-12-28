@@ -139,3 +139,8 @@
 @media (prefers-reduced-motion: reduce) {
   .drop-menu, .drop-menu + *, .switch a, .drop-btn svg { transition: none !important; scale: 1; }
 }
+
+.foot .builder { display: inline-block; margin-top: 8px; }
+.foot .builder img { display: block; width: 168px; max-width: 100%; height: auto; }
+.swipe-dots { display: none; }
+.lane-ico { display: none; } /* phones show it, see mobile.css */

@@ -1,5 +1,14 @@
 import { Legend } from './parts';
 
+// role icons, the same glyphs as the role cards (Roles.jsx); shown on phones only
+const ICONS = {
+  admin: 'M4 7h9M17 7h3M4 17h3M11 17h9M13 4.5h4v5h-4zM7 14.5h4v5H7z',
+  contributor: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',
+  leadership: 'M4 20h16M7 20v-7M12 20V5M17 20v-10',
+  sponsor: 'M5 21V4M5 4h13l-3 4.5 3 4.5H5',
+  procurement: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+};
+
 // The How ArcFolios works diagram. `full` is the How it works page: blueprint wording for every box
 // and the extra roadmap connector label.
 /**
@@ -46,7 +55,7 @@ export default function Flow({ full = false }) {
             {link && <p className={key === 'procurement' ? 'link-label road' : 'link-label'}>{link}</p>}
             {full && key === 'sponsor' && <p className="link-aside">roadmap initiatives become RFPs</p>}
             <div className="lane reveal" data-lane={key}>
-              <h3 className="lane-name">{name}{key === 'procurement' && <> <small>through connected tools</small></>}</h3>
+              <h3 className="lane-name"><svg className="lane-ico" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[key]} /></svg>{name}{key === 'procurement' && <> <small>through connected tools</small></>}</h3>
               <ol className={i === 0 ? 'track t1' : 'track'}>
                 {nodes.map(([title, text, kind]) => (
                   <li key={title} className={kind ? `node ${kind}` : 'node'}><b>{title}</b>{text && <span>{text}</span>}</li>

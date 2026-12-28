@@ -7,8 +7,11 @@ export default function Footer() {
       <div className="wrap foot-grid">
         <div>
           <p>ArcFolios | GOAL: Greater Organizational Alignment.</p>
-          {/* Soothsayer Analytics logo (blueprint A3) not supplied yet: text link until the file arrives */}
-          <p>Built by <a href="https://soothsayeranalytics.com/" target="_blank" rel="noopener">Soothsayer Analytics</a>.</p>
+          <p>Built by</p>
+          {/* logo file taken from soothsayeranalytics.com */}
+          <a className="builder" href="https://soothsayeranalytics.com/" target="_blank" rel="noopener">
+            <img src="/assets/soothsayer-logo.webp" width="660" height="178" alt="Soothsayer Analytics" loading="lazy" />
+          </a>
         </div>
         <nav aria-label="Product">
           <h2>Product</h2>
@@ -25,10 +28,10 @@ export default function Footer() {
         <nav aria-label="Company">
           <h2>Company</h2>
           <a href="/book-a-demo">Book a demo</a>
-          <a href="mailto:info@soothsayeranalytics.com">Contact: info@soothsayeranalytics.com</a>
+          <a href="mailto:info@soothsayeranalytics.com">Contact: info@<wbr />soothsayeranalytics.com</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
-          <span className="todo">LinkedIn (link to be supplied)</span>
+          <a href="https://www.linkedin.com/company/soothsayer-analytics/" target="_blank" rel="noopener">LinkedIn</a>
         </nav>
       </div>
       <p className="wrap legal">© 2026 Soothsayer Analytics. All rights reserved.</p>
