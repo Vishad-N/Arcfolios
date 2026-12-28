@@ -1,0 +1,141 @@
+/* What the multi-page build adds on top of the approved stylesheet (site.css). */
+:root { --f-head: var(--font-head), Arial, sans-serif; --f-body: var(--font-body), Arial, sans-serif; }
+
+/* Industries dropdown: grows out of its button */
+.drop { position: relative; }
+.drop-btn { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding-block: 8px; font-size: .95rem; line-height: 1.6; }
+.drop-btn.on { color: var(--crim); }
+.drop-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; transition: rotate .16s var(--ease); }
+.drop-btn[aria-expanded="true"] svg { rotate: 180deg; }
+.drop-menu { position: absolute; top: 100%; left: -14px; min-width: 190px; display: grid; padding: 8px 14px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-2);
+  transform-origin: 30px top; opacity: 0; scale: .96; visibility: hidden; transition: opacity .14s var(--ease), scale .14s var(--ease), visibility 0s .14s; }
+.drop-btn[aria-expanded="true"] + .drop-menu { opacity: 1; scale: 1; visibility: visible; transition: opacity .18s var(--ease), scale .18s var(--ease); }
+.btn:active { transform: scale(.97); }
+
+/* inner page heroes stay light */
+.page-hero { padding-block: clamp(48px, 7vw, 96px); overflow: clip; }
+.page-hero h1 { max-width: 18ch; margin: 10px 0 18px; }
+.page-hero .lede { max-width: 46em; }
+
+.more { margin-top: 24px; text-align: center; font-weight: 600; }
+.rfp-grid .more { text-align: left; }
+.tone-char .more a { color: var(--white); }
+.head .more { margin-top: 24px; }
+.ready { margin-bottom: 0; }
+.ready p { margin-inline: auto; }
+
+/* how it works */
+.head-mid > p + p { margin-top: 10px; font-size: 1rem; }
+.howread { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 28px; font-size: .95rem; }
+.howread p { border-top: 3px solid var(--crim); padding-top: 12px; }
+.flow .link-aside { width: fit-content; margin: 8px auto 0; padding: 4px 14px; border: 1.5px dashed var(--grey); border-radius: 99px; font-size: .8rem; color: var(--char-75); position: relative; z-index: 2; }
+.roles-hint { margin-top: 32px; }
+.roles { margin-bottom: 0; }
+
+.trust .span2 { grid-column: span 2; }
+.trust .span4 { grid-column: 1 / -1; }
+
+.switch { margin-bottom: 0; }
+.switch a { display: flex; gap: 18px; align-items: center; background: var(--white); color: var(--char); text-decoration: none; border: 1px solid var(--line-strong); border-radius: 20px; padding: 36px 28px; box-shadow: var(--shadow-1); transition: translate .2s var(--ease), box-shadow .2s, scale .16s var(--ease); }
+.switch a:active { scale: .98; }
+@media (hover: hover) and (pointer: fine) { .switch a:hover { translate: 0 -4px; box-shadow: inset 0 -5px 0 var(--crim), var(--shadow-2); } }
+
+/* portfolio view */
+.six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.six li { background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--r); padding: 24px; }
+.six h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.six p { font-size: .92rem; color: var(--char-75); }
+.scores h2.head { margin-inline: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.scores .vs h3 { margin-bottom: 8px; font-size: 1.15rem; }
+.roadmap .intro { max-width: 62ch; margin: -12px 0 24px; color: var(--white-75); }
+#roadmap .roadmap, .stackwrap + .roadmap { margin-top: 0; }
+.stackwrap + .roadmap { margin-top: 56px; }
+.stackwrap h2.sub { font-size: 1.6rem; margin-bottom: 20px; }
+.data .ticks b { display: inline; }
+
+/* closing band */
+.cta .head { text-align: center; max-width: 760px; margin-block: 24px; }
+.cta .head p { margin-inline: auto; }
+.cta h2 { margin-block: 14px 28px; }
+.tone-crim.cta .btn-primary, .tone-crim.cta .btn-primary:hover { background: var(--white); color: var(--crim); }
+
+/* book a demo */
+.demo-grid h1 { font-size: clamp(2.1rem, 4.4vw, 3.45rem); margin-block: 12px 16px; }
+.eyebrow { font-weight: 600; }
+.form.thanks { align-content: center; }
+.thanks .big { font: 700 1.5rem/1.3 var(--f-head); }
+
+/* faq page */
+.page-hero .faq-head h1 { margin-top: 0; }
+
+/* "Still curious?" glass pill: the address unfolds on hover or keyboard focus */
+.faq-head a.mail-pill { position: relative; display: inline-flex; align-items: center; max-width: 100%; min-height: 52px; padding: 8px 22px 8px 8px; border-radius: 99px; color: var(--char); text-decoration: none; white-space: nowrap;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--white) 82%, transparent), color-mix(in srgb, var(--white) 46%, transparent));
+  border: 1px solid color-mix(in srgb, var(--char) 10%, transparent);
+  box-shadow: inset 0 1px 0 var(--white), 0 8px 24px -12px color-mix(in srgb, var(--char) 30%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  transition: border-color .2s ease, box-shadow .3s var(--ease), scale .16s var(--ease); }
+.mail-pill svg { flex: none; box-sizing: border-box; width: 36px; height: 36px; padding: 9px; margin-right: 12px; border-radius: 50%; fill: none; stroke: var(--white); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; background: var(--accent); transition: background-color .2s ease, stroke .2s ease; }
+/* each half is a one-column grid, so its width can animate from 0 to the text's own width */
+.mail-short, .mail-full { display: grid; min-width: 0; margin-left: .3em; transition: grid-template-columns .28s var(--ease) .08s, opacity .18s ease .14s, margin .28s var(--ease) .08s; }
+.mail-short { grid-template-columns: 1fr; }
+.mail-full { grid-template-columns: 0fr; margin-left: 0; opacity: 0; font-weight: 600; color: var(--accent-ink); }
+.mail-short > span, .mail-full > span { overflow: hidden; min-width: 0; }
+.faq-head a.mail-pill:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.faq-head a.mail-pill:active { scale: .98; }
+.mail-pill:focus-visible .mail-short { grid-template-columns: 0fr; margin-left: 0; opacity: 0; transition: grid-template-columns .36s var(--ease), opacity .12s ease, margin .36s var(--ease); }
+.mail-pill:focus-visible .mail-full { grid-template-columns: 1fr; margin-left: .3em; opacity: 1; transition: grid-template-columns .36s var(--ease), opacity .24s ease .08s, margin .36s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .faq-head a.mail-pill:hover { border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent); box-shadow: inset 0 1px 0 var(--white), 0 14px 32px -14px color-mix(in srgb, var(--accent-ink) 55%, transparent); }
+  .mail-pill:hover svg { background: var(--accent-ink); stroke: var(--white); }
+  .mail-pill:hover .mail-short { grid-template-columns: 0fr; margin-left: 0; opacity: 0; transition: grid-template-columns .36s var(--ease), opacity .12s ease, margin .36s var(--ease); }
+  .mail-pill:hover .mail-full { grid-template-columns: 1fr; margin-left: .3em; opacity: 1; transition: grid-template-columns .36s var(--ease), opacity .24s ease .08s, margin .36s var(--ease); }
+}
+.mail-lead { display: grid; grid-template-columns: 1fr; min-width: 0; }
+.mail-lead > span { overflow: hidden; min-width: 0; }
+/* narrow screens: there is no room for both, so the label folds away as the address unfolds */
+@media (max-width: 600px) {
+  .faq-head a.mail-pill { font-size: .85rem; padding-right: 14px; }
+  .mail-pill svg { margin-right: 8px; }
+  .mail-lead { transition: grid-template-columns .3s var(--ease), opacity .18s ease; }
+  .mail-pill:focus-visible .mail-lead { grid-template-columns: 0fr; opacity: 0; }
+  .mail-pill:focus-visible .mail-full { margin-left: 0; }
+}
+@media (max-width: 600px) and (hover: hover) and (pointer: fine) {
+  .mail-pill:hover .mail-lead { grid-template-columns: 0fr; opacity: 0; }
+  .mail-pill:hover .mail-full { margin-left: 0; }
+}
+@media (prefers-reduced-transparency: reduce) { .faq-head a.mail-pill { background: var(--white); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { .faq-head a.mail-pill, .mail-pill svg, .mail-pill .mail-short, .mail-pill .mail-full, .mail-pill .mail-lead { transition: none !important; } }
+.faq-board { column-gap: 24px; }
+.faq-board[hidden], .faq-board [hidden] { display: none; }
+.faq-toggle { display: flex; justify-content: center; margin: 32px 0 0; }
+/* the extra questions ease in, one shortly after the next */
+.faq-extra:not(.faq-board), .faq-board.faq-extra .faq-group { transition: opacity .25s var(--ease), translate .25s var(--ease);
+  @starting-style { opacity: 0; translate: 0 8px; } }
+.faq-board.faq-extra .faq-group + .faq-group { transition-delay: 50ms; }
+@media (prefers-reduced-motion: reduce) { .faq-extra, .faq-board.faq-extra .faq-group { transition: none; } }
+.faq-group :is(h2, h3) { font-size: 1.35rem; margin: 28px 0 12px; }
+#faq.page-hero .faq-wrap { display: block; }
+
+.placeholder { border: 2px dashed var(--grey); border-radius: var(--r); padding: 28px; max-width: 640px; background: var(--white); display: grid; gap: 10px; }
+.legal-page { min-height: 55vh; }
+.todo { font-size: .9rem; color: var(--white-75); border-bottom: 1px dashed var(--grey); width: fit-content; }
+
+@media (max-width: 1080px) {
+  .drop { display: grid; }
+  .drop-btn { pointer-events: none; padding-block: 12px; justify-content: flex-start; }
+  .drop-btn svg { display: none; }
+  .drop-menu { position: static; opacity: 1; scale: 1; visibility: visible; border: 0; box-shadow: none; background: none; padding: 0 0 0 16px; }
+}
+@media (max-width: 900px) {
+  .howread, .six { grid-template-columns: minmax(0, 1fr); }
+  .trust .span2 { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .switch { grid-template-columns: minmax(0, 1fr); }
+  .trust .span2, .trust .span4 { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop-menu, .drop-menu + *, .switch a, .drop-btn svg { transition: none !important; scale: 1; }
+}

@@ -1,0 +1,99 @@
+/* Phone and tablet refinements. Everything is inside a media query: desktop is untouched. */
+
+/* ---------- touch: 44px targets and press feedback ---------- */
+@media (max-width: 900px), (pointer: coarse) {
+  /* padding grows the hit area, the negative margin keeps the layout where it was */
+  .more a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .foot nav { gap: 0; }
+  .foot nav a { display: flex; align-items: center; min-height: 44px; }
+  .foot nav a::after { bottom: 8px; }
+  .filters button, .flow-bar button { min-height: 44px; }
+  .switch-lamp { position: relative; }
+  .switch-lamp::before { content: ""; position: absolute; inset: -6px; }
+  .roles button, .faq summary, .picks button, .filters button { -webkit-tap-highlight-color: transparent; }
+  .roles button:active, .faq summary:active, .picks button:active { scale: .985; transition: scale .12s var(--ease); }
+}
+
+@media (max-width: 600px) {
+  /* ---------- reading: long paragraphs start at the left edge ---------- */
+  .head-mid, .head-mid > p { text-align: left; }
+  .div-pages svg { height: 48px; }
+  .page-hero .actions .btn { flex: 1 1 100%; justify-content: center; }
+
+  /* ---------- hero: the four stages as a 2 by 2 block ---------- */
+  .hero .ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+  .hero .ribbon a { gap: 8px; padding: 10px 6px; min-height: 56px; }
+  .hero .ribbon b { font-size: .85rem; }
+  .hero .ribbon .ico { width: 18px; height: 18px; padding: 6px; flex: none; }
+
+  /* ---------- four terms: 2 by 2 instead of four screens of scrolling ---------- */
+  .termway .lexicon { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .termway .lexicon li, .termway .lexicon li:first-child, .termway .lexicon li:last-child { padding-inline: 0; }
+  .termway .lexicon li .ico3d, .termway .lexicon li:first-child .ico3d, .termway .lexicon li:last-child .ico3d { max-width: 132px; }
+  .termway .lexicon li h3 { font-size: 1.15rem; margin: 4px 0; }
+  .termway .lexicon li :is(h3, p) { padding-inline: 0; }
+  .termway .lexicon p { font-size: .84rem; line-height: 1.45; }
+
+  /* ---------- problem cards and roles: icon beside the text ---------- */
+  .quad { gap: 8px; }
+  .quad li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-content: start; padding: 16px; }
+  .quad .ico { grid-row: span 2; width: 22px; height: 22px; margin: 0; }
+  .quad h3 { font-size: 1.05rem; margin: 0 0 4px; }
+  .quad p { font-size: .9rem; }
+
+  .roles button { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 16px; }
+  .roles .who { grid-row: span 3; width: 24px; height: 24px; margin: 0; }
+  .roles strong { font-size: 1.12rem; }
+  .roles em { margin-top: 2px; }
+
+  /* ---------- portfolio: one row of filters, ideas as rows instead of a cut-off table ---------- */
+  .filters { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: -20px; padding: 2px 20px 6px; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters button { flex: none; scroll-snap-align: start; }
+
+  .board table { display: block; min-width: 0; }
+  .board thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .board tbody { display: block; }
+  .board tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .board tbody tr[hidden] { display: none; }
+  .board tbody tr.on { box-shadow: inset 3px 0 0 var(--crim); }
+  .board tbody :is(th, td) { padding: 0; border: 0; box-shadow: none; }
+  .board tbody th { grid-area: 1 / 1; }
+  .board tbody th button { padding: 0; line-height: 1.35; }
+  .board tbody td:nth-of-type(1) { grid-area: 2 / 1; }
+  .board tbody td:nth-of-type(2) { grid-area: 3 / 1; }
+  .board tbody td:nth-of-type(3) { grid-area: 1 / 2; justify-self: end; }
+  .board tbody td:nth-of-type(3)::before { content: "Score "; font-size: .75rem; color: var(--char-75); }
+  .board tbody td:nth-of-type(4) { grid-area: 2 / 2 / span 2; justify-self: end; align-self: end; }
+  .board tbody td:nth-of-type(-n + 2) { font-size: .8rem; color: var(--char-75); }
+
+  /* ---------- workflow diagram: two boxes a row instead of one ---------- */
+  .flow.sketched .track:not(.t1) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
+  .flow.sketched .track:not(.t1) .node:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .flow.sketched .node { padding: 10px; }
+  .flow.sketched .node b { font-size: .86rem; }
+  .flow.sketched .node span { font-size: .74rem; line-height: 1.4; }
+
+  /* ---------- pain and gain board: a bigger drawing with readable labels ---------- */
+  .pg-stage { padding-inline: 4px; }
+  .pg-stage .painboard { width: 116%; max-width: none; margin-inline: -8%; }
+  .painboard .pin circle { r: 18px; }
+  .painboard .pin text { font-size: 15px; translate: 0 1px; }
+  .painboard .tile .q { font-size: 15.5px; }
+  .painboard .tile.best .q { font-size: 17px; }
+  .pg-stage .painboard .ax { font-size: 15.5px; }
+  .pg-read, .pg-stage .note { margin-inline: 10px; }
+}
+
+/* ---------- admin setup: two cards a row, the fifth across ---------- */
+@media (max-width: 480px) {
+  .lumen-setup { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .lumen-setup .lum { padding: 10px 12px 14px; border-radius: 20px; }
+  .lumen-setup .lum::before { inset: -4px; }
+  .lumen-setup .lum:last-child { grid-column: 1 / -1; }
+  .lumen-setup .lamp { height: 108px; margin-bottom: 10px; }
+  .lumen-setup .lamp .iso { width: 92px; }
+  .lumen-setup .beam { height: 80px; }
+  .lumen-setup b { font-size: .92rem; }
+  .lumen-setup .lum > span { font-size: .8rem; line-height: 1.45; }
+}
