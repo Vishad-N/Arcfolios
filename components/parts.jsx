@@ -49,7 +49,7 @@ export function CtaBand(/** @type {{ tone?: string }} */ _) {
     <Sec tone="crim" id="demo" className="cta" aria-labelledby="h-demo" art={<><BgArt bl="page" /><DemoShapes /></>}>
       <div className="wrap head head-mid">
         <p>Now imagine this with your own ideas, documents and strategy.</p>
-        <h2 id="h-demo">Send us one idea. See the case ArcFolios builds.</h2>
+        <h2 id="h-demo">See how ArcFolios fits your organization.</h2>
         <a className="btn btn-primary" href="/book-a-demo">Book a demo</a>
       </div>
     </Sec>

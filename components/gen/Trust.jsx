@@ -121,7 +121,7 @@ export default function Trust({ full = false }) {
           {"Clear relationships"}
         </h3>
         <p>
-          {"Each finding is labeled."}
+          {"Each finding is labeled by how it relates to the idea, for example:"}
         </p>
         <ul>
           <li className="yes">
@@ -179,7 +179,7 @@ export default function Trust({ full = false }) {
           {"Scores explained"}
         </h3>
         <p>
-          {full ? "Each score comes with a plain-language rationale and a confidence level." : "Every score comes with a plain-language reason."}
+          {full ? "Each score comes with a plain-language rationale." : "Every score comes with a plain-language reason."}
         </p>
         {" "}
         <div className="ev-card">
@@ -198,12 +198,6 @@ export default function Trust({ full = false }) {
               {"Strategy fit"}
             </b>
             {"Matches the downtime priority."}
-          </p>
-          <p className="ev-conf">
-            <i className="on" />
-            <i className="on" />
-            <i />
-            {"Medium confidence"}
           </p>
         </div>
       </li>

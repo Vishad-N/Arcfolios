@@ -100,7 +100,7 @@ export default function Converge() {
         </dl>
         {" "}
         <p className="muted small">
-          {"Each score comes with a plain-language rationale and a confidence level."}
+          {"Each score comes with a plain-language rationale."}
         </p>
         {" "}
         <p className="note">

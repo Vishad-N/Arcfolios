@@ -1,17 +1,16 @@
 import Page, { Sec } from '@/components/Page';
 import { BgArt, PageHero, CtaBand } from '@/components/parts';
 import SetupLamps from '@/components/gen/SetupLamps';
-import Stack from '@/components/gen/Stack';
 import RoadLamps from '@/components/gen/RoadLamps';
 
 export const metadata = {
   title: 'ArcFolios Platform and Security',
-  description: 'ArcFolios runs on Microsoft Azure with Microsoft Entra ID sign-in, is set up without code, and keeps every leader decision on permanent record.',
+  description: 'ArcFolios runs in an enterprise cloud environment with single sign-on through your organization’s accounts, is set up without code, and keeps every leader decision on permanent record.',
   alternates: { canonical: '/platform' },
 };
 
 const data = [
-  ['Sign-in.', 'Single sign-on through Microsoft Entra ID, with your organization’s accounts.'],
+  ['Sign-in.', 'Enterprise single sign-on with your organization’s accounts.'],
   ['Access.', 'Limited to your organization’s users.'],
   ['Short-lived sessions.', 'Validation sessions are held in session storage, not in the long-term record.'],
   ['Clean records.', 'Raw search results stay out of the long-term intake record.'],
@@ -22,14 +21,14 @@ const data = [
 const road = [
   ['Upward, to strategy', 'The Portfolio View feeds priorities and pillars, then a sequenced roadmap whose initiatives become RFPs.'],
   ['Forward, to delivery', 'Vendor quotations and their review, then, through connected procurement tools, award and purchase order, a proof of concept, milestones and payment.'],
-  ['Your own dedicated ArcFolios', 'Your own instance, at your own address, deployed from the admin portal, with your documents indexed in your own search.'],
+  ['Your own dedicated ArcFolios', 'Your own instance, at your own address, deployed from the admin portal, with your documents kept separate.'],
 ];
 
 export default function Platform() {
   return (
     <Page>
       <PageHero tone="paper" eyebrow="Platform and security" title="Built for the enterprise."
-        sub="Set up for your organization in a few guided screens, running on Microsoft Azure, with sign-in through your own accounts." />
+        sub="Set up for your organization in a few guided screens, running in an enterprise cloud environment, with sign-in through your own accounts." />
 
       <Sec tone="char" aria-labelledby="h-setup" art={<BgArt tr="blocks" bl="net" />}>
         <div className="wrap">
@@ -38,17 +37,11 @@ export default function Platform() {
             <p>An administrator sets up the company’s profile: industry, business units and departments, the checks to run, the company’s priorities, pillars and P&amp;L lines, and its branding. Choosing an industry fills in the departments ArcFolios already knows for it. Ready for industrial manufacturing and automotive dealer groups today.</p>
           </div>
           <SetupLamps />
-          <div className="stackwrap">
-            <div>
-              <h2 className="sub">Built on Microsoft Azure.</h2>
-              <Stack />
-            </div>
-            <div className="data">
-              <h2 className="sub">Your data stays yours.</h2>
-              <ul className="ticks">
-                {data.map(([t, d]) => <li key={t}><b>{t}</b> {d}</li>)}
-              </ul>
-            </div>
+          <div className="data">
+            <h2 className="sub">Your data stays yours.</h2>
+            <ul className="ticks">
+              {data.map(([t, d]) => <li key={t}><b>{t}</b> {d}</li>)}
+            </ul>
           </div>
           <div className="roadmap">
             <p className="chip chip-road">On the roadmap</p>

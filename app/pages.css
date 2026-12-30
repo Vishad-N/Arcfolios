@@ -48,10 +48,13 @@
 .scores h2.head { margin-inline: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); }
 .scores .vs h3 { margin-bottom: 8px; font-size: 1.15rem; }
 .roadmap .intro { max-width: 62ch; margin: -12px 0 24px; color: var(--white-75); }
-#roadmap .roadmap, .stackwrap + .roadmap { margin-top: 0; }
-.stackwrap + .roadmap { margin-top: 56px; }
-.stackwrap h2.sub { font-size: 1.6rem; margin-bottom: 20px; }
+#roadmap .roadmap { margin-top: 0; }
+.data h2.sub { font-size: 1.6rem; margin-bottom: 20px; }
+.data { margin-top: 56px; }
+.data .ticks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
 .data .ticks b { display: inline; }
+@media (max-width: 900px) { .data .ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .data .ticks { grid-template-columns: minmax(0, 1fr); } }
 
 /* closing band */
 .cta .head { text-align: center; max-width: 760px; margin-block: 24px; }

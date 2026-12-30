@@ -16,7 +16,7 @@ export default function BookDemo() {
         <div className="wrap demo-grid">
           <div className="head">
             <p className="eyebrow">Book a demo</p>
-            <h1 id="h-demo">Send us one idea. See the case ArcFolios builds.</h1>
+            <h1 id="h-demo">See ArcFolios with an idea from your organization.</h1>
             <p>A walkthrough with our team, using an idea from your own organization if you have one.</p>
             <h2 className="sr">What to expect</h2>
             <ol className="expect">

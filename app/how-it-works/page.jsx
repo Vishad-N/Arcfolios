@@ -48,7 +48,7 @@ export default function HowItWorks() {
         <div className="wrap">
           <div className="head head-mid">
             <h2 id="h-checks"><span>Every idea, checked</span> <span>three ways at once.</span></h2>
-            <p>Each finding is labeled: supports the need, challenges the idea, or tried before.</p>
+            <p>Each finding is labeled by how it relates to the idea, for example supports the need, challenges it, or tried before.</p>
           </div>
           <Converge />
         </div>

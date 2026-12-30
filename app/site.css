@@ -331,13 +331,6 @@ mark { background: var(--tint); color: var(--crim); font-weight: 600; border-rad
 .axis { stroke: var(--grey); stroke-width: 1.5; }
 
 /* platform */
-.stackwrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; }
-.stack { display: grid; gap: 10px; align-content: start; }
-.stack > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; }
-.stack dt { font-weight: 600; font-size: .9rem; }
-.stack dd { display: flex; gap: 10px; }
-.stack p { flex: 1; min-width: 0; background: var(--lift); border: 1px solid var(--line-dark); border-radius: 10px; padding: 14px 10px; text-align: center; font-size: .78rem; color: var(--white-75); }
-.stack b { display: block; color: var(--white); font-size: .92rem; }
 .data .ticks { margin-top: 14px; font-size: .93rem; }
 .roadmap { margin-top: 56px; }
 .roadmap h3 { font-size: 1.8rem; margin-block: 16px 24px; }
@@ -514,10 +507,6 @@ tbody tr.on { box-shadow: inset 4px 0 0 var(--crim); }
 /* what changes and origin */
 
 /* platform */
-.stack > div { position: relative; }
-.stack > div + div::before { content: ""; position: absolute; left: calc(134px + (100% - 134px) / 2); top: -10px; height: 10px; width: 2px; background: color-mix(in srgb, var(--crim) 80%, transparent); }
-.stack p { transition: translate .2s var(--ease), border-color .2s, background-color .2s; }
-.stack dt { transition: color .2s; }
 
 /* faq */
 :root { interpolate-size: allow-keywords; }
@@ -555,7 +544,6 @@ tbody tr.on { box-shadow: inset 4px 0 0 var(--crim); }
   .trust > li:hover { translate: 0 -4px; box-shadow: var(--shadow-2); }
   .ideas li:hover { box-shadow: var(--shadow-2); }
   .ideas li:hover::before { transform: none; }
-  .stack > div:hover p { border-color: color-mix(in srgb, var(--crim) 75%, transparent); background: color-mix(in srgb, var(--white) 10%, var(--char)); translate: 0 -2px; }
 }
 
 /* short laptop screens keep the whole hero on screen */
@@ -565,7 +553,6 @@ tbody tr.on { box-shadow: inset 4px 0 0 var(--crim); }
   .nav nav a::after { display: none; }
 }
 @media (max-width: 900px) {
-  .stack > div + div::before { left: 50%; }
   .quad { gap: 12px; }
 }
 @media (max-width: 600px) {
@@ -932,10 +919,6 @@ body { position: relative; }
 .ev-ring b { position: absolute; font: 700 1rem var(--f-head); }
 .trust .ev-card p { margin: 0; font-size: .85rem; line-height: 1.4; }
 .ev-card p b { display: block; }
-.trust .ev-card .ev-conf { grid-column: 1 / -1; display: flex; gap: 4px; align-items: center; color: var(--char-75); }
-.ev-conf i { width: 16px; height: 6px; border-radius: 3px; background: var(--line-strong); }
-.ev-conf i.on { background: var(--crim); }
-.ev-conf i:last-of-type { margin-right: 8px; }
 .ev-triage ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; }
 .ev-triage li { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 99px; font-size: .85rem; font-weight: 600; }
 .ev-triage svg { width: 16px; height: 16px; stroke-width: 2.4; }
@@ -1090,7 +1073,7 @@ body { position: relative; }
   .side { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-  .hero-grid, .anatomy, .rfp-grid, .demo-grid, .origin, .stackwrap, .panels article, .side, .converge { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .anatomy, .rfp-grid, .demo-grid, .origin, .panels article, .side, .converge { grid-template-columns: minmax(0, 1fr); }
   .rfp-grid .head { position: static; }
   .rfp-grid .head { margin-bottom: 8px; }
   .quad, .lexicon, .roles, .trust, .ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1114,8 +1097,6 @@ body { position: relative; }
   .trust .wide { grid-column: auto; }
   .outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ribbon { grid-template-columns: minmax(0, 1fr); }
-  .stack > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .stack dd { flex-wrap: wrap; }
   .brand img { width: 128px; }
   .nav-cta { font-size: .875rem; padding-inline: 12px; }
 }
@@ -1184,7 +1165,7 @@ td b { color: var(--data-ink); }
 .ev-find small { color: var(--accent-ink); }
 .ev-track .is { color: var(--data-ink); }
 .ev-find::after { background: var(--accent); }
-.ev-track i, .ev-conf i.on { background: var(--data); }
+.ev-track i { background: var(--data); }
 .ev-slip { border-left-color: var(--accent); }
 .ev-slip svg { color: var(--accent); }
 .ev-rel { background: var(--accent-soft); }
